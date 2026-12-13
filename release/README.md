@@ -7,12 +7,15 @@ follow `easyautocycler-<loader>-<minecraft>-<mod-version>.jar`.
 
 `targets.json` is the shared source for both the workflow matrix and publisher:
 
-- `release-3.1.2` (default): eight new/changed targets, Fabric + NeoForge for
+- `release-3.1.3` (default): all fourteen targets: the new 26.4 ports, plus the `Y`
+  toggle-key default and the removed cycle limit on every other version.
+- `release-3.1.2`: eight new/changed targets, Fabric + NeoForge for
   1.21.11, 26.1.2, 26.2, and 26.3.
 - `keybinding-fixes`: the six older targets changed by PRs #34–39.
-- `26.3`: the two new ports.
+- `26.3`: the two 26.3 ports.
+- `26.4`: the two 26.4 ports only.
 - Individual branch names: single-target publication/recovery.
-- `all`: all twelve supported targets; use only for an intentional full release.
+- `all`: all fourteen supported targets; use only for an intentional full release.
 
 The 1.20.1 and 1.21.1 branches are deliberately excluded from 3.1.2. Their current
 tips match the exact source commits built in their latest successful releases
@@ -46,11 +49,11 @@ changelog are read from the workflow's immutable commit rather than moving `main
 The publisher defaults to dry-run mode even when invoked locally:
 
 ```text
-./release/gradlew -p release publishMods -PreleaseVersion=3.1.2 -PreleaseTarget=release-3.1.2
+./release/gradlew -p release publishMods -PreleaseVersion=3.1.3 -PreleaseTarget=release-3.1.3
 ```
 
 Actual local publication requires both token environment variables and an explicit opt-out from dry-run mode:
 
 ```text
-./release/gradlew -p release publishMods -PreleaseVersion=3.1.2 -PreleaseTarget=release-3.1.2 -PdryRun=false
+./release/gradlew -p release publishMods -PreleaseVersion=3.1.3 -PreleaseTarget=release-3.1.3 -PdryRun=false
 ```

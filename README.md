@@ -13,7 +13,7 @@ A powerful client-side Minecraft mod that automates villager trade cycling. Set 
 - **Flexible Logic:** AND/OR mode for combining filters
 - **Session Persistence:** Filters save and restore automatically between sessions
 - **Auto-Stop:** Cycling stops when a matching trade is found
-- **Toggle Keybind:** Start/stop with `R` (configurable)
+- **Toggle Keybind:** Start/stop with `Y` (configurable)
 - **Config GUI:** Press `C` or click ⚙ in the trade screen to manage filters
 - **Lightweight & Client-Side:** No server installation required
 
@@ -21,6 +21,8 @@ A powerful client-side Minecraft mod that automates villager trade cycling. Set 
 
 | Branch | Loader | MC Version | Supported Mods |
 |--------|--------|------------|----------------|
+| [`neoforge-26.4`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.4) | NeoForge | 26.4 | Easy Villagers, Trade Cycling |
+| [`fabric-26.4`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/fabric-26.4) | Fabric | 26.4 | Trade Cycling |
 | [`neoforge-26.3`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.3) | NeoForge | 26.3 | Easy Villagers, Trade Cycling |
 | [`fabric-26.3`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/fabric-26.3) | Fabric | 26.3 | Trade Cycling |
 | [`neoforge-26.2`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.2) | NeoForge | 26.2 | Easy Villagers, Trade Cycling |
@@ -43,11 +45,11 @@ For downloads, check the [Releases](https://github.com/Uncraftbar/Easy-Auto-Cycl
 1. Install the mod + either Easy Villagers or Trade Cycling
 2. Open a villager trade screen
 3. Press `C` or click ⚙ to configure filters
-4. Press `R` or click ▶ to start cycling
+4. Press `Y` or click ▶ to start cycling
 5. The mod stops automatically when a match is found
 
 See each branch's README for version-specific details.
 
 ## Publishing releases
 
-The manually triggered **Publish release** GitHub Actions workflow builds a selected release set and publishes it to Modrinth, CurseForge, and GitHub Releases. It defaults to a safe dry run of the eight changed/new 3.1.2 targets, not unchanged branches; see [`release/README.md`](release/README.md) for the release process.
+The manually triggered **Publish release** GitHub Actions workflow builds a selected release set and publishes it to Modrinth, CurseForge, and GitHub Releases. It defaults to a safe dry run of all fourteen 3.1.3 targets; see [`release/README.md`](release/README.md) for the release process.

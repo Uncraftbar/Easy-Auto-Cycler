@@ -46,7 +46,6 @@ public class AutomationManager {
     private int waitingForOfferTicks = 0;
     private int cycleCooldownTicks = 0;
     private int currentCycles = 0;
-    private static final int MAX_CYCLES_SAFETY = 3000;
     private static final int OFFER_UPDATE_TIMEOUT_TICKS = 100;
 
     /**
@@ -54,8 +53,7 @@ public class AutomationManager {
      *
      * <p>Offer-update acknowledgement replaced the old fixed "click delay", but an
      * acknowledgement arrives within the same tick on a local/low-latency server, so without a
-     * floor the loop sends thousands of requests per second and burns the whole
-     * {@link #MAX_CYCLES_SAFETY} budget in well under a second. Measured before this floor:
+     * floor the loop sends thousands of requests per second. Measured before this floor:
      * 3000 acknowledged cycles in ~0.4 s. Kept at the previous default click delay.
      */
     private static final int MIN_CYCLE_DELAY_TICKS = 2;
@@ -411,21 +409,6 @@ public class AutomationManager {
         if (checkFiltersAndReport(screen)) return;
 
         if (canCycle(screen.getMenu())) {
-            if (currentCycles >= MAX_CYCLES_SAFETY) {
-                EasyAutoCyclerMod.LOGGER.debug("Max cycles safety limit reached!");
-                this.sendMessageToPlayer(Component.literal("§cMax cycles safety limit reached!"));
-                try {
-                    Minecraft mc = Minecraft.getInstance();
-                    if (mc != null && mc.getSoundManager() != null) {
-                        mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BASS, 1.0F));
-                    }
-                } catch (Exception e) {
-                    EasyAutoCyclerMod.LOGGER.error("Failed to play safety-limit sound effect", e);
-                }
-                stop("Max cycles safety limit reached!");
-                return;
-            }
-
             waitingForOfferUpdate = true;
             waitingForOfferTicks = 0;
             currentCycles++;

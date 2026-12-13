@@ -19,7 +19,7 @@ A powerful client-side Minecraft mod that automates villager trade cycling. Set 
 - **Flexible Logic:** AND/OR mode for combining filters
 - **Session Persistence:** Filters save and restore automatically between sessions
 - **Auto-Stop:** Cycling stops when a matching trade is found
-- **Toggle Keybind:** Start/stop with `R` (configurable)
+- **Toggle Keybind:** Start/stop with `Y` (configurable)
 - **Config GUI:** Press `C` or click ⚙ in the trade screen to manage filters
 - **Intuitive GUI:** Autocomplete for enchantment and item IDs
 - **Lightweight & Client-Side:** No server installation required
@@ -37,8 +37,8 @@ A powerful client-side Minecraft mod that automates villager trade cycling. Set 
 
 1. **Open a villager trade screen** (the cycle button from Easy Villagers or Trade Cycling must be available)
 2. **Configure filters:** Press `C` or click ⚙ → Add Filter → set your criteria
-3. **Start cycling:** Press `R` or click ▶
-4. **Stop:** Press `R` again, or wait for auto-stop when a match is found
+3. **Start cycling:** Press `Y` or click ▶
+4. **Stop:** Press `Y` again, or wait for auto-stop when a match is found
 
 ### Filter Options
 

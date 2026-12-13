@@ -1,5 +1,7 @@
 plugins {
-    id 'fabric-loom' version '1.17.0-alpha.5'
+    // 1.17.21 (Gradle 9.8): 1.17.0-alpha.5 cannot resolve the Mojang-built LWJGL that the
+    // 26.2 version manifest has referenced since 2026-12-10.
+    id 'fabric-loom' version '1.17.21'
     id 'maven-publish'
 }
 

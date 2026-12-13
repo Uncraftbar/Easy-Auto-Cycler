@@ -26,7 +26,7 @@ public class Keybindings {
                 KEY_TOGGLE_AUTO_TRADE,
                 KeyConflictContext.GUI,
                 InputConstants.Type.KEYBOARD,
-                InputConstants.KEY_R,
+                InputConstants.KEY_Y,
                 CATEGORY
         );
         event.register(toggleAutoTradeKey);

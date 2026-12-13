@@ -265,8 +265,8 @@ public class FilterEditorScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         int contentWidth = Math.min(EDITOR_WIDTH - PADDING * 2, this.width - PADDING * 2);
         int left = (this.width - contentWidth) / 2;
@@ -287,6 +287,8 @@ public class FilterEditorScreen extends Screen {
         drawLabel(graphics, paymentItemInput, "gui.easyautocycler.filter.payment_item_short");
         drawLabel(graphics, maxPriceInput, "gui.easyautocycler.filter.max_price");
 
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         enchantmentIdInput.extractSuggestionList(graphics, mouseX, mouseY);
         itemIdInput.extractSuggestionList(graphics, mouseX, mouseY);
         paymentItemInput.extractSuggestionList(graphics, mouseX, mouseY);

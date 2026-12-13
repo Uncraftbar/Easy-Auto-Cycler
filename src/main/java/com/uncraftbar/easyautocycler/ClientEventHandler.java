@@ -21,6 +21,17 @@ public class ClientEventHandler {
     private static final Identifier PLAY_BUTTON_NORMAL_RL = Identifier.fromNamespaceAndPath(EasyAutoCyclerMod.MODID, "textures/gui/play_button.png");
     private static final Identifier PLAY_BUTTON_HOVER_RL = Identifier.fromNamespaceAndPath(EasyAutoCyclerMod.MODID, "textures/gui/play_button_highlighted.png");
 
+    private static final int MERCHANT_IMAGE_WIDTH = 276;
+    private static final int MERCHANT_IMAGE_HEIGHT = 166;
+
+    private static int merchantLeft(MerchantScreen screen) {
+        return (screen.width - MERCHANT_IMAGE_WIDTH) / 2;
+    }
+
+    private static int merchantTop(MerchantScreen screen) {
+        return (screen.height - MERCHANT_IMAGE_HEIGHT) / 2;
+    }
+
     @SubscribeEvent
     public void onScreenInitPost(ScreenEvent.Init.Post event) {
         Screen screen = event.getScreen();
@@ -29,8 +40,8 @@ public class ClientEventHandler {
         ClientConfig.Config clientConfig = ClientConfig.load();
         ClientConfig.ButtonLocation buttonLocation = clientConfig.parsedButtonLocation();
         if (buttonLocation == ClientConfig.ButtonLocation.NONE) return;
-        int leftPos = (merchantScreen.width - 276) / 2;
-            int topPos = (merchantScreen.height - 166) / 2;
+        int leftPos = merchantLeft(merchantScreen);
+            int topPos = merchantTop(merchantScreen);
             int buttonWidth = 18;
             int buttonHeight = 18;
             int buttonPadding = 2;
@@ -84,6 +95,8 @@ public class ClientEventHandler {
 
     private static class CycleAwareImageButton extends CustomImageButton {
         private final MerchantScreen merchantScreen;
+        private final int panelOffsetX;
+        private final int panelOffsetY;
         private boolean cycleAvailable;
 
         CycleAwareImageButton(MerchantScreen merchantScreen, int x, int y, int width, int height,
@@ -91,6 +104,17 @@ public class ClientEventHandler {
                               Component tooltip, OnPress onPress) {
             super(x, y, width, height, textureNormal, textureHover, tooltip, onPress);
             this.merchantScreen = merchantScreen;
+            this.panelOffsetX = x - merchantLeft(merchantScreen);
+            this.panelOffsetY = y - merchantTop(merchantScreen);
+        }
+
+        /**
+         * Since 26.4, MerchantScreen moves its own widgets on resize instead of rebuilding the
+         * screen, so a button added at init must follow the trade panel itself.
+         */
+        private void followMerchantPanel() {
+            this.setPosition(merchantLeft(this.merchantScreen) + this.panelOffsetX,
+                    merchantTop(this.merchantScreen) + this.panelOffsetY);
         }
 
         private void refreshCycleAvailability() {
@@ -101,10 +125,11 @@ public class ClientEventHandler {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        protected void extractContents(GuiGraphicsExtractor graphics) {
+            followMerchantPanel();
             refreshCycleAvailability();
             if (this.cycleAvailable) {
-                super.extractContents(graphics, mouseX, mouseY, partialTicks);
+                super.extractContents(graphics);
             }
         }
 

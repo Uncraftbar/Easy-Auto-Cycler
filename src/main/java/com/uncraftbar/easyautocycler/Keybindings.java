@@ -21,7 +21,7 @@ public class Keybindings {
         toggleAutoTradeKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 KEY_TOGGLE_AUTO_TRADE,
                 InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_R,
+                GLFW.GLFW_KEY_Y,
                 CATEGORY
         ));
 

@@ -20,7 +20,7 @@ public class Keybindings {
         toggleAutoTradeKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 KEY_TOGGLE_AUTO_TRADE,
                 InputConstants.Type.KEYBOARD,
-                InputConstants.KEY_R,
+                InputConstants.KEY_Y,
                 CATEGORY
         ));
 

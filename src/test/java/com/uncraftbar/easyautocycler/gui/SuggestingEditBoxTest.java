@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
-/** Real widget/event logic against 26.3 classes; only font/rendering and focus are isolated. */
+/** Real widget/event logic against 26.4 classes; only font/rendering and focus are isolated. */
 class SuggestingEditBoxTest {
     private TestBox box;
     private GuiGraphicsExtractor graphics;
@@ -50,7 +50,7 @@ class SuggestingEditBoxTest {
     }
 
     private KeyEvent key(int scancode, int keycode) {
-        return new KeyEvent(scancode, keycode, 0);
+        return new KeyEvent(scancode, keycode, 0, false);
     }
 
     private MouseButtonEvent click(double x, double y, int button) {

@@ -1,10 +1,10 @@
 package com.uncraftbar.easyautocycler.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -28,17 +28,17 @@ public class CustomImageButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         Identifier texture = this.isHovered() && this.active ? this.textureHover : this.textureNormal;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture,
+        graphics.blit(GuiPipeline.TEXTURED, texture,
                 this.getX(), this.getY(),
                 0.0F, 0.0F,
                 this.width, this.height,
                 this.width, this.height);
 
         if (this.isHovered() && this.active) {
-            graphics.setTooltipForNextFrame(this.tooltip, mouseX, mouseY);
+            graphics.setTooltipForNextFrame(this.tooltip, graphics.mouseX(), graphics.mouseY());
         }
     }
 
@@ -52,7 +52,7 @@ public class CustomImageButton extends AbstractButton {
     @Override
     public void playDownSound(net.minecraft.client.sounds.SoundManager handler) {
         if (this.active) {
-            handler.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            handler.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         }
     }
 

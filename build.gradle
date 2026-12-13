@@ -1,5 +1,8 @@
 plugins {
-    id 'fabric-loom' version '1.17.0-alpha.5'
+    // Minecraft 26.x is unobfuscated: use Loom's non-remapping plugin. The old
+    // remapping plugin with an identity mapping breaks the 26.4 dev runtime, because
+    // Fabric API class tweakers get rewritten to 'named' while Loader runs 'official'.
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
     id 'maven-publish'
 }
 
@@ -23,9 +26,9 @@ repositories {
     }
 }
 
-// Optional 26.3 Trade Cycling jar, used only to launch a local test client.
+// Optional Trade Cycling 26.4 jar, used only to launch a local test client.
 // Not vendored in git and not a published dependency.
-def tradeCyclingTestJar = file('libs/trade-cycling-fabric-1.0.22+26.3.jar')
+def tradeCyclingTestJar = file('libs/trade-cycling-fabric-1.0.23+26.4.jar')
 
 loom {
     runs {
@@ -46,21 +49,18 @@ dependencies {
     testImplementation 'org.mockito:mockito-core:5.20.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings loom.layered {
-        mappings file("mappings/mappings.tiny")
-    }
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api-base:${fabric_api_base_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-key-mapping-api-v1:${fabric_key_mapping_api_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-screen-api-v1:${fabric_screen_api_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api-base:${fabric_api_base_version}"
+    implementation "net.fabricmc.fabric-api:fabric-key-mapping-api-v1:${fabric_key_mapping_api_version}"
+    implementation "net.fabricmc.fabric-api:fabric-screen-api-v1:${fabric_screen_api_version}"
     runtimeOnly "net.fabricmc.fabric-api:fabric-resource-loader-v1:${fabric_resource_loader_version}"
     runtimeOnly "net.fabricmc.fabric-api:fabric-networking-api-v1:${fabric_networking_api_version}"
 
     // Optional reflection-based integration: no compile-time or published
-    // dependency. The 26.3 test jar is a local-only launch input and is not
+    // dependency. The 26.4 test jar is a local-only launch input and is not
     // vendored in git; see PORT-STATUS.md for provenance and SHA-1.
     if (tradeCyclingTestJar.exists()) {
-        modRuntimeOnly files(tradeCyclingTestJar)
+        runtimeOnly files(tradeCyclingTestJar)
     } else {
         logger.lifecycle("Trade Cycling test jar missing: ${tradeCyclingTestJar}")
     }
@@ -92,7 +92,7 @@ jar {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            artifact remapJar
+            artifact jar
         }
     }
     repositories {

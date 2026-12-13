@@ -1,120 +1,118 @@
-# Fabric 26.3 — release 3.1.2
+# Fabric 26.4 — port status (3.1.3)
 
-## Release sign-off (2026-09-26)
+Port started 2026-12-09, one day after the Minecraft 26.4 release
+(2026-12-08T09:55:40Z). Base: `origin/fabric-26.3` (`66a4548`, published as 3.1.2).
+The 26.3 development notes remain on the `fabric-26.3` branch.
 
-The maintainer tested the three desktop integration clients, confirmed cycling,
-reported autocomplete issues, and approved publication after testing the corrected
-clients. The release identifier is now `3.1.2`; the local-only restriction is lifted.
-The notes below are historical development evidence, not current release gates.
-The autocomplete fixes additionally have eight passing regression tests per loader.
 
-## Historical development log (started 2026-09-15)
+## Pinned dependencies (verified 2026-12-09)
 
-Target: **Minecraft 26.3 release**, published by Mojang at 11:23:02Z today.
-Not 26.2, not a prerelease. Base origin/fabric-26.2 `08d3ac1` plus pending
-PR #38 category translation correction. Version `3.1.2-local.26.3` is a local
-candidate only; no push, release, tags or publisher tasks.
+- Minecraft 26.4 release, official unobfuscated classes.
+- Fabric Loader 0.20.1 (stable).
+- Fabric API reference aggregate 0.169.3+26.4; selected modules:
+  base 2.1.2+59cb0b3b72, key mapping 2.1.4+4382210272,
+  screen 6.0.8+766e951b72, networking 6.4.9+baf6b6fc72,
+  resource loader v1 3.1.8+3a27814372.
+- Loom 1.19.7 (non-remapping `net.fabricmc.fabric-loom` plugin), Gradle 9.8.2, Java 25.
+- Trade Cycling `1.0.23+26.4`, released 2026-12-10 (Modrinth `H1ITEXvW`), kept as the
+  gitignored local test jar `libs/trade-cycling-fabric-1.0.23+26.4.jar`,
+  SHA-1 `f2cd147775c4ef4ca28e1985c4d5da0a9f7cf076`. It needs Loader >= 0.20.1 and breaks
+  Fabric API < 0.169.2+26.4. Integration stays reflection-based, so the jar is neither a
+  compile nor a published dependency.
 
-## Pinned dependencies
-
-- Minecraft 26.3, official unobfuscated classes (empty identity Tiny mapping).
-- Fabric Loader 0.19.5 stable.
-- Fabric API reference aggregate 0.160.5+26.3; selected modules:
-  base 2.0.6+fcdff87f02, key mapping 2.0.8+3434d6d902,
-  screen 5.2.3+1087e13e02, networking 6.3.8+fcdff87f02,
-  resource loader **v1** 3.0.4+fcdff87f02.
-- Loom 1.17.0-alpha.5, Gradle 9.4.0, Java toolchain/release 25.
-- Trade Cycling **Fabric 1.0.22+26.3 now exists** (Modrinth `URzCi2W4`,
-  SHA-1 `c23a191f2f9c1c7d685effaf6ba656076c88bb77`, listed 2026-09-19). It is wired
-  in as a local test-jar runtime input only (`libs/trade-cycling-fabric-1.0.22+26.3.jar`,
-  gitignored, **not vendored**). Integration stays reflection-based, so the jar is
-  neither a compile nor a published dependency.
-
-Sources queried on 2026-09-15:
+Sources queried on 2026-12-09:
 - https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
-- https://meta.fabricmc.net/v2/versions/loader/26.3
-- https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.160.5+26.3/fabric-api-0.160.5+26.3.pom
-- https://api.modrinth.com/v2/project/trade-cycling/version?game_versions=%5B%2226.3%22%5D (empty)
+- https://meta.fabricmc.net/v2/versions/loader/26.4
+- https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.169.3+26.4/fabric-api-0.169.3+26.4.pom
+- https://api.modrinth.com/v2/project/trade-cycling/version?game_versions=%5B%2226.4%22%5D
+  (empty on 2026-12-09; 1.0.23+26.4 on 2026-12-13)
 
-## API changes and validation
+## Build changes
 
-26.3 removed the GLFW keyboard dependency and Type.KEYSYM. Use
-InputConstants.Type.KEYBOARD and native InputConstants.KEY_* values, not old
-GLFW integer codes. Merchant screen toggle now delegates to KeyMapping.matches,
-which also handles unbound keys correctly. Suggestion navigation/acceptance uses
-the 26.3 constants including KEY_RETURN and KEY_NUMPADENTER.
+- **Loom plugin switched** from `fabric-loom` 1.17.0-alpha.5 with an identity Tiny
+  mapping to the non-remapping `net.fabricmc.fabric-loom` 1.19.7. With the old setup the
+  26.4 dev client crashed before the main menu:
+  `Failed to read classTweaker file from mod fabric-key-mapping-api-v1:
+  Namespace (named) does not match current runtime namespace (official)`.
+  Loom rewrote Fabric API's class tweakers to `named`, but Loader 0.20 runs the
+  unobfuscated game in `official`. `mappings/mappings.tiny` is removed,
+  `modImplementation`/`modRuntimeOnly` became `implementation`/`runtimeOnly`, and
+  publishing uses `jar` (there is no `remapJar` task any more). The release jar
+  name is unchanged: `build/libs/easyautocycler-fabric-26.4-3.1.3.jar`.
+- Gradle wrapper 9.4.0 → 9.8.2, because Loom 1.19.7 requires at least Gradle 9.8.0.
 
-Confirmed against javap of the actual 26.3 official client:
-SHA1 e877b6a07acd633fb3bb475002175cec036e7b87. InputConstants.getKey and
-KeyMapping.matches use KEYBOARD and KeyEvent.key(), matching this port.
+## Source changes for 26.4
 
-`./gradlew --no-daemon --max-workers=2 clean build` **passed**, 13 seconds,
-6 executed tasks (compileJava, resources, jar and remapJar included). Java25
-toolchain used. `test NO-SOURCE`: there is no unit test suite; a build is not a
-functional gameplay test. Earlier attempts hit a download failure, then exposed
-12 API compile errors; both were addressed before the successful clean build.
+- Widget and screen render methods lost their mouse and partial-tick parameters:
+  `AbstractButton#extractContents(GuiGraphicsExtractor)`,
+  `Screen#extractRenderState(GuiGraphicsExtractor)`,
+  `AbstractSelectionList.Entry#extractContent(GuiGraphicsExtractor, boolean)`, and
+  `AbstractWidget#extractRenderState(GuiGraphicsExtractor)`. The mouse position now
+  comes from `GuiGraphicsExtractor#mouseX()`/`mouseY()`.
+- `RenderPipelines.GUI_TEXTURED` → `GuiPipeline.TEXTURED`.
+- `SimpleSoundInstance.forUI(sound, pitch)` was removed. `forUI(sound)` uses pitch 1.0
+  and volume 0.25, identical to the previous `forUI(sound, 1.0F)`.
+- **Resize handling.** `MerchantScreen` now overrides `repositionElements()` instead of
+  `init()`: resizing the window, or showing the screen again, only moves its own trade list
+  and no longer clears and re-adds widgets. Fabric fires `AFTER_INIT` on every resize, so each
+  step added another set of buttons while the old ones stayed at their old positions. The
+  merchant buttons now re-place themselves from the screen size every frame, and the init
+  handler removes the previous init's buttons before adding new ones. Found by the
+  maintainer's desktop test on 2026-12-13. Trade Cycling's own cycle button still shows the
+  duplicate trail (upstream).
+- Test only: the `KeyEvent` record gained a `repeat` component.
 
-Build log: sibling `../fabric-26.3-build-26.3.log` (earlier run:
-`../fabric-26.3-build-final.log`).
-Artifact: `build/libs/easyautocycler-fabric-26.3-3.1.2-local.26.3.jar`.
+Checked and unchanged in 26.4: the mixin targets `Minecraft#tick()` and
+`ClientPacketListener#handleMerchantOffers(ClientboundMerchantOffersPacket)`, the
+`InputConstants` key and mouse codes, and the reflection contract in upstream Trade
+Cycling's 26.4 source (`CycleTradesButton.canCycle(MerchantMenu)` is still public static
+and `CycleTradesPacket` still has a no-argument constructor).
 
-## Client launch (2026-09-25, re-verified)
+## Validation (2026-12-09)
 
-Launched the dev client on a private headless Xvfb display (`:99`, llvmpipe) with the
-pinned Trade Cycling 26.3 jar as a runtime input. The client reached the main menu and
-loaded the mod alongside `trade_cycling 1.0.22+26.3`:
+`./gradlew --no-daemon clean build` passes in about 20 seconds, including the 8
+`SuggestingEditBoxTest` regression tests.
 
-```
-EasyAutoCyclerMod loaded! (Fabric)
-Trade Cycling mod is loaded
-Trade Cycling support enabled
-Registered key mappings
-```
-
-## Client gameplay test (2026-09-26) — trade cycling verified end-to-end
-
-The full round-trip now runs on the Fabric port. Dev client launched on a private
-headless Xvfb display `:100` (llvmpipe) with the pinned Trade Cycling 26.3 jar, quick-played
-straight into a copy of the NeoForge test world. The villager's workstation was claimed
-in-game, so this is real server state:
-
-1. `/gamemode creative`
-2. `/setblock 1 -61 4 minecraft:grindstone`
-3. `/data modify entity @e[type=minecraft:villager,limit=1,sort=nearest]
-   Brain.memories."minecraft:job_site" set value
-   {value:{dimension:"minecraft:overworld",pos:[I;1,-61,4]}}` — confirmed by `/data get`
-4. right-click the villager, press `R`
-
-Measured result (log slice `../fabric-26.3-cyclefix-runA-96-acks.log`):
+Dev client on a private headless Xvfb display (llvmpipe), world `cycworld_fabtest`:
 
 | Check | Result |
 |---|---|
-| Cycle round-trip | `Received merchant-offers acknowledgement for cycle N` x96 |
-| Pacing | 96 acknowledgements in 12 s (~8 cycles/s, ~2 ticks/cycle) — pacing floor active |
-| Toggle | `Auto-cycling started` → `Stopping villager trade cycling. Reason: Toggled off by user` |
-| Filtering / find-and-stop | **NOT re-tested on Fabric** this session (same code path as NeoForge, which passed) |
-| Max-cycles safety limit | not reached in this run (96 of 3000) |
+| Startup | 10 mods loaded, 2 filters loaded, key mappings and screen handlers registered |
+| Mixins | both are required mixins; the world loaded and ran without a mixin error |
+| `C` in game | opens the configuration screen (exercises the tick mixin) |
+| Filter editor | autocomplete popup for `mend`; Tab accepts `minecraft:mending` |
+| Merchant screen | opens; mod buttons stay hidden because no cycling mod is present |
+| `R` in merchant screen | chat reports `Error: Trade Cycling mod not detected.` (expected) |
 
-Evidence: `../_evidence-26.3/fabric-26.3-merchant-screen-with-jobsite.png`,
-`../_evidence-26.3/fabric-26.3-cycling-active.png`,
-`../fabric-26.3-runclient-verified.log`.
+### With Trade Cycling 1.0.23+26.4 (2026-12-13)
 
-### Cycle pacing fix (same defect as NeoForge)
+Same headless setup, a summoned novice librarian whose `job_site` memory points at a
+lectern (Trade Cycling ignores villagers without one):
 
-The Fabric port carried the identical zero-pacing defect: acknowledgement-driven
-stepping with no tick floor, so a local server acknowledges within the same tick and the
-loop burns `MAX_CYCLES_SAFETY` almost instantly. Applied the same fix as the verified
-NeoForge port — `MIN_CYCLE_DELAY_TICKS = 2` (the previous default click delay), rearmed
-on each acknowledgement — plus the clearer timeout message and DEBUG (not TRACE)
-acknowledgement line. This is the only source change in this session.
+| Check | Result |
+|---|---|
+| Startup | `Trade Cycling support enabled` |
+| Merchant screen | Trade Cycling's cycle button, ⚙ and ▶ render |
+| Cycling until `unbreaking` ≥ Lv. 1, ≤64 emeralds | 120 acknowledged cycles in 12 s (2-tick pacing floor), then found and stopped |
+| Offer already matches when `R` is pressed | match reported, no cycle request sent |
+| Resize with the trade screen open (4 resize steps) | ⚙ and ▶ follow the panel, one set; `debug.log` shows the old set replaced on each of the 8 resize events; one `R` press still toggles once |
 
-### Still not performed
+Fabric's console prints INFO only; the acknowledgement lines are in
+`runs/client-trade-cycling/logs/debug.log`.
 
-- Controls-screen screenshot and the GUI/blur visual check.
-- Find-and-stop with a real filter on Fabric (NeoForge equivalent passed).
-- Real-GPU client test (all runs are llvmpipe software rendering).
-- Dedicated-server run: not applicable to Fabric, whose `fabric.mod.json` is already
-  `"environment": "client"`.
+Logs and screenshots are kept outside the worktree in `../_logs/` and `../_evidence-26.4/`.
 
-Public release remains gated on those. Do not describe this port as fully verified, and
-do not publish the local-suffixed version.
+## Changes shipped on every branch with 3.1.3
+
+- **Toggle key default `R` → `Y`.** Minecraft 26.4 binds its new Repeat Recipe/Trade key
+  (`key.repeatRecipeOrTrade`) to `R`. `Y` is not used by vanilla (including F3 combos),
+  Trade Cycling or Easy Villagers. Open Config stays on `C`. Saved bindings in existing
+  `options.txt` files are kept; only fresh installs or **Reset** pick up `Y`.
+- **Max-cycles safety limit removed** (issue #43). Cycling runs until a filter matches,
+  the player stops it, the screen closes, or an offer update times out.
+
+## Release sign-off (2026-12-13)
+
+The maintainer tested the NeoForge + Easy Villagers, NeoForge + Trade Cycling and
+Fabric + Trade Cycling desktop clients on a real GPU, reported the resize issue (fixed
+above) and confirmed the new `Y` toggle key. Released as `3.1.3`.

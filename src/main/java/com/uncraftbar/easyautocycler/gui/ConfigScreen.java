@@ -138,8 +138,8 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         int contentWidth = Math.min(380, this.width - 20);
         int guiLeft = (this.width - contentWidth) / 2;
         boolean dirty = hasUnsavedChanges();
@@ -299,19 +299,19 @@ public class ConfigScreen extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
                 int y = this.getContentY() + 5;
                 this.toggleButton.setPosition(this.getContentX(), y + 3);
-                this.toggleButton.extractRenderState(graphics, mouseX, mouseY, a);
+                this.toggleButton.extractRenderState(graphics);
 
                 this.deleteButton.setPosition(this.getContentRight() - this.deleteButton.getWidth(), y + 3);
-                this.deleteButton.extractRenderState(graphics, mouseX, mouseY, a);
+                this.deleteButton.extractRenderState(graphics);
 
                 int filterButtonX = this.toggleButton.getRight() + PADDING;
                 int filterButtonRight = this.deleteButton.getX() - PADDING;
                 this.filterButton.setPosition(filterButtonX, y);
                 this.filterButton.setWidth(filterButtonRight - filterButtonX);
-                this.filterButton.extractRenderState(graphics, mouseX, mouseY, a);
+                this.filterButton.extractRenderState(graphics);
             }
 
             @Override

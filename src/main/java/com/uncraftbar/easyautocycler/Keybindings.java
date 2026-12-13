@@ -20,7 +20,7 @@ public class Keybindings {
                 KEY_TOGGLE_AUTO_TRADE,
                 KeyConflictContext.GUI, // Use Forge context
                 InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_R, // Your chosen key
+                GLFW.GLFW_KEY_Y, // Your chosen key
                 KEY_CATEGORY_AUTO_TRADER
         );
         event.register(toggleAutoTradeKey);

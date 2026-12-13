@@ -35,8 +35,8 @@ There are no tests (`src/test/` is empty). No linter is configured.
 `EasyAutoCyclerMod` → registers `ClientEventHandler` and `InputHandler` on the Forge event bus during `FMLClientSetupEvent`.
 
 - **`ClientEventHandler`** — Adds config/toggle GUI buttons to `MerchantScreen` via `ScreenEvent.Init.Post`. Drives the automation loop via `TickEvent.ClientTickEvent` → `AutomationManager.clientTick()`.
-- **`InputHandler`** — Handles keybind presses (`R` to toggle cycling, `C` to open config).
-- **`AutomationManager`** (singleton via `INSTANCE`) — State machine for the cycling loop. Delegates to whichever handler is available via `canCycleTrades()` and `sendCyclePacket()`, checks current offers against filters, and stops when a match is found or the safety limit (3000 cycles) is reached.
+- **`InputHandler`** — Handles keybind presses (`Y` to toggle cycling, `C` to open config).
+- **`AutomationManager`** (singleton via `INSTANCE`) — State machine for the cycling loop. Delegates to whichever handler is available via `canCycleTrades()` and `sendCyclePacket()`, checks current offers against filters, and stops when a match is found, the screen closes, or the player toggles it off.
 
 ### Filter System
 

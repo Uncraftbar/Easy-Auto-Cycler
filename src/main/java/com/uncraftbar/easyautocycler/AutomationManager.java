@@ -47,7 +47,6 @@ public class AutomationManager {
     private boolean waitingForOfferUpdate = false;
     private int waitingForOfferTicks = 0;
     private int currentCycles = 0;
-    private static final int MAX_CYCLES_SAFETY = 3000;
     private static final int OFFER_UPDATE_TIMEOUT_TICKS = 100;
 
     // Mod integration state
@@ -432,20 +431,6 @@ public class AutomationManager {
         }
         
         if (canCycleTrades(screen.getMenu())) {
-            if (currentCycles >= MAX_CYCLES_SAFETY) {
-                this.sendMessageToPlayer(Component.literal("§cMax cycles safety limit reached!"));
-                try {
-                    Minecraft mc = Minecraft.getInstance();
-                    if (mc != null && mc.getSoundManager() != null) {
-                        mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BASS, 1.0F));
-                    }
-                } catch (Exception e) {
-                    EasyAutoCyclerMod.LOGGER.error("Failed to play safety-limit sound effect", e);
-                }
-                stop("Max cycles safety limit reached!");
-                return;
-            }
-
             waitingForOfferUpdate = true;
             waitingForOfferTicks = 0;
             currentCycles++;

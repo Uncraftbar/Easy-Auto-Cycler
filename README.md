@@ -94,7 +94,7 @@ Every Minecraft version lives on its own branch:
 
 | Minecraft | Fabric | NeoForge | Forge |
 | :-- | :-: | :-: | :-: |
-| **26.4** | [`fabric-26.4`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/fabric-26.4) | [`neoforge-26.4`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.4) | · |
+| **26.4, 26.4.1** | [`fabric-26.4`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/fabric-26.4) | [`neoforge-26.4`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.4) | · |
 | **26.3** | [`fabric-26.3`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/fabric-26.3) | [`neoforge-26.3`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.3) | · |
 | **26.2** | [`fabric-26.2`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/fabric-26.2) | [`neoforge-26.2`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.2) | · |
 | **26.1.2** | [`fabric-26.1.2`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/fabric-26.1.2) | [`neoforge-26.1.2`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.1.2) | · |
@@ -147,7 +147,7 @@ Please do. It's MIT licensed and already ships in over a hundred packs.
 <details>
 <summary><b>Publishing a release</b></summary>
 
-The **Publish release** workflow (Actions → Publish release → Run workflow) builds the selected targets and uploads them to Modrinth, CurseForge and GitHub Releases in one go. It defaults to a safe dry run of all fourteen 3.1.3 targets. Target sets, recovery steps and the local commands are in [`release/README.md`](release/README.md).
+The **Publish release** workflow (Actions → Publish release → Run workflow) builds the selected targets and uploads them to Modrinth, CurseForge and GitHub Releases in one go. It defaults to a safe dry run of the two 3.1.4 targets (Fabric and NeoForge for 26.4 and 26.4.1). Target sets, recovery steps and the local commands are in [`release/README.md`](release/README.md).
 </details>
 
 ## Thanks

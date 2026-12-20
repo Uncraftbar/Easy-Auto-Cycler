@@ -6,14 +6,15 @@ on:
       version:
         description: Version to publish
         required: true
-        default: 3.1.3
+        default: 3.1.4
         type: string
       target:
         description: Release set to build and publish
         required: true
-        default: release-3.1.3
+        default: release-3.1.4
         type: choice
         options:
+          - release-3.1.4
           - release-3.1.3
           - release-3.1.2
           - keybinding-fixes

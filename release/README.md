@@ -5,9 +5,12 @@ publishes their jars to Modrinth and CurseForge, and creates a GitHub Release wi
 the same version and changelog. Branches follow `<loader>-<minecraft>` and jars
 follow `easyautocycler-<loader>-<minecraft>-<mod-version>.jar`.
 
-`targets.json` is the shared source for both the workflow matrix and publisher:
+`targets.json` is the shared source for both the workflow matrix and publisher: A target's optional
+`gameVersions` lists every Minecraft version its JAR is published for; it defaults to
+`minecraft`, which also names the JAR.
 
-- `release-3.1.3` (default): all fourteen targets: the new 26.4 ports, plus the `Y`
+- `release-3.1.4` (default): Fabric and NeoForge for 26.4, now published for 26.4 and 26.4.1.
+- `release-3.1.3`: all fourteen targets: the new 26.4 ports, plus the `Y`
   toggle-key default and the removed cycle limit on every other version.
 - `release-3.1.2`: eight new/changed targets, Fabric + NeoForge for
   1.21.11, 26.1.2, 26.2, and 26.3.
@@ -49,11 +52,11 @@ changelog are read from the workflow's immutable commit rather than moving `main
 The publisher defaults to dry-run mode even when invoked locally:
 
 ```text
-./release/gradlew -p release publishMods -PreleaseVersion=3.1.3 -PreleaseTarget=release-3.1.3
+./release/gradlew -p release publishMods -PreleaseVersion=3.1.4 -PreleaseTarget=release-3.1.4
 ```
 
 Actual local publication requires both token environment variables and an explicit opt-out from dry-run mode:
 
 ```text
-./release/gradlew -p release publishMods -PreleaseVersion=3.1.3 -PreleaseTarget=release-3.1.3 -PdryRun=false
+./release/gradlew -p release publishMods -PreleaseVersion=3.1.4 -PreleaseTarget=release-3.1.4 -PdryRun=false
 ```

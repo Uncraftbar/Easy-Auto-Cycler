@@ -3,9 +3,9 @@ plugins {
     id "me.modmuss50.mod-publish-plugin" version "2.1.1"
 }
 
-def releaseVersion = providers.gradleProperty("releaseVersion").orElse("3.1.3")
+def releaseVersion = providers.gradleProperty("releaseVersion").orElse("3.1.4")
 def dryRunEnabled = providers.gradleProperty("dryRun").map { it.toBoolean() }.orElse(true)
-def releaseTarget = providers.gradleProperty("releaseTarget").orElse("release-3.1.3")
+def releaseTarget = providers.gradleProperty("releaseTarget").orElse("release-3.1.4")
 def changelogText = providers.fileContents(layout.projectDirectory.file("CHANGELOG.md")).asText
 def artifactsDirectory = layout.projectDirectory.dir("artifacts")
 def modrinthToken = providers.environmentVariable("MODRINTH_TOKEN")
@@ -42,7 +42,7 @@ publishMods {
             file = artifactsDirectory.file(artifactName)
             displayName = releaseTitle
             modLoaders.add(release.loader)
-            minecraftVersions.add(release.minecraft)
+            minecraftVersions.addAll(release.gameVersions ?: [release.minecraft])
             environment = CLIENT_ONLY
 
             if (release.loader == "fabric") {
@@ -59,7 +59,7 @@ publishMods {
             file = artifactsDirectory.file(artifactName)
             displayName = releaseTitle
             modLoaders.add(release.loader)
-            minecraftVersions.add(release.minecraft)
+            minecraftVersions.addAll(release.gameVersions ?: [release.minecraft])
             client = true
             server = false
 

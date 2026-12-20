@@ -103,6 +103,27 @@ The maintainer tested the NeoForge + Easy Villagers, NeoForge + Trade Cycling an
 Fabric + Trade Cycling desktop clients on a real GPU, reported the resize issue (fixed
 above) and confirmed the new `Y` toggle key. Released as `3.1.3`.
 
+## Minecraft 26.4.1 (2026-12-20, release 3.1.4)
+
+Minecraft 26.4.1 came out on 2026-12-17. One JAR covers 26.4 and 26.4.1:
+
+- Compiled against 26.4 and against 26.4.1, every class file is byte-for-byte identical, and
+  the unit tests pass against 26.4.1. The mixin targets `Minecraft#tick()` and
+  `ClientPacketListener#handleMerchantOffers(...)`, and the `MerchantScreen#repositionElements()`
+  override behind the resize fix, are unchanged.
+- The declared `[26.4,26.5)` range already covered 26.4.1; no code change was needed.
+- The build still targets NeoForge 26.4.0.2-beta. Test jars, both listed by their author for
+  26.4 and 26.4.1: Easy Villagers `1.1.50+26.4.1` (Modrinth `ME0bERhl`, SHA-1
+  `b8d909d34e7bf332e74d9ee1a514a0ca4dd19a91`) and Trade Cycling `1.0.24+26.4.1` (Modrinth
+  `GdPn2s96`, SHA-1 `954be7d3386ee417d9e9a68ac4ab9dd68451d721`).
+
+Headless clients on NeoForge 26.4.1.4-beta (`-Pneo_version=26.4.1.4-beta`), default key `Y`:
+
+| Integration | Result |
+|---|---|
+| Trade Cycling 1.0.24 | 7 acknowledged cycles until `unbreaking` matched, then stopped; a second press reported the match without cycling |
+| Easy Villagers 1.1.50 | 15 acknowledged cycles until `unbreaking` matched, then stopped; same second-press result |
+
 ## Existing behaviour, not caused by 26.4
 
 Easy Villagers' own **Cycle Trades** key defaults to `C` (key code 6 in both its 26.3 and

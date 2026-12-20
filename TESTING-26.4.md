@@ -6,10 +6,10 @@ Local-only instructions. Nothing here publishes, tags or uploads anything.
 
 | Component | Version |
 |---|---|
-| Minecraft | 26.4 |
-| NeoForge | `26.4.0.2-beta` |
-| Easy Villagers | `1.1.49+26.4` (Modrinth `7341v2RE`) |
-| Trade Cycling | `1.0.23+26.4` (Modrinth `VOsCBdoq`) |
+| Minecraft | 26.4 or 26.4.1 (same JAR) |
+| NeoForge | `26.4.0.2-beta` on 26.4, `26.4.1.4-beta` on 26.4.1 |
+| Easy Villagers | `1.1.50+26.4.1` (Modrinth `ME0bERhl`), listed for 26.4 and 26.4.1 |
+| Trade Cycling | `1.0.24+26.4.1` (Modrinth `GdPn2s96`), listed for 26.4 and 26.4.1 |
 | Java | 25 |
 
 The two integration mods are **optional and mutually independent**; you need only one.
@@ -18,17 +18,18 @@ is being exercised.
 
 ## Path A — PrismLauncher (normal user setup)
 
-1. Create a Prism instance: **Minecraft 26.4** + **NeoForge 26.4.0.2-beta**, Java 25.
+1. Create a Prism instance: **Minecraft 26.4.1** + **NeoForge 26.4.1.4-beta** (or 26.4 with
+   26.4.0.2-beta), Java 25.
 2. Build the jar (see below) and drop it into the instance's `minecraft/mods/`:
 
    ```
-   build/libs/easyautocycler-neoforge-26.4-3.1.3.jar
+   build/libs/easyautocycler-neoforge-26.4-3.1.4.jar
    ```
 
 3. Add **one** integration jar to the same `mods/` folder (gitignored local test
    copies, not bundled with the mod and not needed at build time):
-   - `libs/easy-villagers-neoforge-1.1.49+26.4.jar`, or
-   - `libs/trade-cycling-neoforge-1.0.23+26.4.jar`
+   - `libs/easy-villagers-neoforge-1.1.50+26.4.1.jar`, or
+   - `libs/trade-cycling-neoforge-1.0.24+26.4.1.jar`
 4. Launch, open a villager trade screen, and press `Y`.
 
 ### Trade Cycling needs a claimed workstation
@@ -55,6 +56,7 @@ Trade Cycling just times out. Easy Villagers does not check the job site. Fix it
 ```
 
 `-PquickPlayWorld=<world>` is a dev-only convenience that jumps straight into a world.
+Add `-Pneo_version=26.4.1.4-beta` to run the dev client on Minecraft 26.4.1 instead of 26.4.
 Each integration gets its own game directory under `runs/`, so filters and worlds do
 not collide.
 

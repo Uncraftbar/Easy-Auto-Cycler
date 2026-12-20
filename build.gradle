@@ -26,11 +26,11 @@ repositories {
     }
 }
 
-// Optional 26.4 integration jars used only to launch a local test client.
+// Optional 26.4/26.4.1 integration jars used only to launch a local test client.
 // Integration itself is reflection-based, so nothing here is a compile-time or
 // published dependency, and the jars are not vendored in git (see PORT-STATUS.md).
-def easyVillagersTestJar = file('libs/easy-villagers-neoforge-1.1.49+26.4.jar')
-def tradeCyclingTestJar = file('libs/trade-cycling-neoforge-1.0.23+26.4.jar')
+def easyVillagersTestJar = file('libs/easy-villagers-neoforge-1.1.50+26.4.1.jar')
+def tradeCyclingTestJar = file('libs/trade-cycling-neoforge-1.0.24+26.4.1.jar')
 
 base {
     archivesName = "${mod_id}-${mod_loader}-${minecraft_version}"

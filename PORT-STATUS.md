@@ -116,3 +116,22 @@ Logs and screenshots are kept outside the worktree in `../_logs/` and `../_evide
 The maintainer tested the NeoForge + Easy Villagers, NeoForge + Trade Cycling and
 Fabric + Trade Cycling desktop clients on a real GPU, reported the resize issue (fixed
 above) and confirmed the new `Y` toggle key. Released as `3.1.3`.
+
+## Minecraft 26.4.1 (2026-12-20, release 3.1.4)
+
+Minecraft 26.4.1 came out on 2026-12-17. One JAR covers 26.4 and 26.4.1:
+
+- Compiled against 26.4 and against 26.4.1, every class file is byte-for-byte identical, and
+  the unit tests pass against 26.4.1. The mixin targets `Minecraft#tick()` and
+  `ClientPacketListener#handleMerchantOffers(...)`, and the `MerchantScreen#repositionElements()`
+  override behind the resize fix, are unchanged.
+- `fabric.mod.json` now depends on `"minecraft": "26.4.x"`. The exact `26.4` it declared
+  before would make Fabric Loader refuse the JAR on 26.4.1.
+- The build still targets 26.4, the lowest supported version. Test jar: Trade Cycling
+  `1.0.24+26.4.1` (Modrinth `cfZH2Q9g`, SHA-1 `63d0b7dad82ac3998c5c6becc5cca702cc83389e`),
+  which its author lists for 26.4 and 26.4.1.
+
+Headless client on 26.4.1 (`./gradlew runClient -Pminecraft_version=26.4.1`), default key `Y`:
+Trade Cycling 1.0.24 cycled 4 acknowledged times until `unbreaking` matched, then stopped; a
+second press reported the match without cycling. The trade screen renders the cycle, ⚙ and ▶
+buttons as on 26.4.

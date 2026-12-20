@@ -20,7 +20,7 @@
 </div>
 
 > [!NOTE]
-> **You're on `fabric-26.4`:** Minecraft 26.4 · [Fabric](https://fabricmc.net) · Java 25 · works with [Trade Cycling](https://modrinth.com/mod/trade-cycling).
+> **You're on `fabric-26.4`:** Minecraft 26.4 and 26.4.1 · [Fabric](https://fabricmc.net) · Java 25 · works with [Trade Cycling](https://modrinth.com/mod/trade-cycling).
 > Grab this exact build from [Modrinth](https://modrinth.com/mod/easy-auto-cycler/versions?g=26.4&l=fabric), [CurseForge](https://www.curseforge.com/minecraft/mc-mods/easy-auto-cycler/files/all) or [GitHub Releases](https://github.com/Uncraftbar/Easy-Auto-Cycler/releases/latest). Port notes live in [PORT-STATUS.md](PORT-STATUS.md).
 
 Librarians are slot machines. You want Mending, they offer Bane of Arthropods for 38 emeralds, and you click the reroll button until your finger files a complaint.
@@ -99,7 +99,7 @@ Every Minecraft version lives on its own branch:
 
 | Minecraft | Fabric | NeoForge | Forge |
 | :-- | :-: | :-: | :-: |
-| **26.4** | **`fabric-26.4`** ◀ you are here | [`neoforge-26.4`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.4) | · |
+| **26.4, 26.4.1** | **`fabric-26.4`** ◀ you are here | [`neoforge-26.4`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.4) | · |
 | **26.3** | [`fabric-26.3`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/fabric-26.3) | [`neoforge-26.3`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.3) | · |
 | **26.2** | [`fabric-26.2`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/fabric-26.2) | [`neoforge-26.2`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.2) | · |
 | **26.1.2** | [`fabric-26.1.2`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/fabric-26.1.2) | [`neoforge-26.1.2`](https://github.com/Uncraftbar/Easy-Auto-Cycler/tree/neoforge-26.1.2) | · |

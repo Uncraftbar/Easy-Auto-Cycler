@@ -26,9 +26,9 @@ repositories {
     }
 }
 
-// Optional Trade Cycling 26.4 jar, used only to launch a local test client.
+// Optional Trade Cycling jar for 26.4/26.4.1, used only to launch a local test client.
 // Not vendored in git and not a published dependency.
-def tradeCyclingTestJar = file('libs/trade-cycling-fabric-1.0.23+26.4.jar')
+def tradeCyclingTestJar = file('libs/trade-cycling-fabric-1.0.24+26.4.1.jar')
 
 loom {
     runs {
